@@ -1,0 +1,999 @@
+ Here's to another year of adventures, laughter, and love.
+                      Here's to you - the most amazing person I know.
+                    </p>
+                  </div>
+
+                  <div className="mt-8 text-center">
+                    <p className="typewriter-text text-lg">Forever yours,</p>
+                    <p className="handwritten-text text-2xl mt-2">
+                      Your Dark Knight 🦇❤️
+                    </p>
+                  </div>
+                </div>
+
+                {/* Final stamps */}
+                <div className="flex justify-center gap-8 flex-wrap">
+                  <Stamp text="CASE CLOSED" rotation={-8} color="red" />
+                  <Stamp text="LOVE CONFIRMED" rotation={5} color="red" />
+                  <Stamp text="FOREVER" rotation={-3} color="black" />
+                </div>
+
+                {/* Restart button */}
+                <motion.button
+                  onClick={onRestart}
+                  className="w-full bg-gray-700 text-white py-4 typewriter-text hover:bg-gray-600 transition-colors"
+                  whileHover={{
+                    scale: 1.02,
+                  }}
+                  whileTap={{
+                    scale: 0.98,
+                  }}
+                >
+                  ← REVIEW CASE FILE AGAIN
+                </motion.button>
+              </motion.div>
+            </AnimatePresence>
+          )}
+        </motion.div>
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/SpeechBubble.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+interface SpeechBubbleProps {
+  children: React.ReactNode
+  position?:
+    | 'top-left'
+    | 'top-right'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'center'
+  delay?: number
+  tailDirection?: 'left' | 'right' | 'bottom'
+}
+export function SpeechBubble({
+  children,
+  position = 'top-left',
+  delay = 0,
+  tailDirection = 'bottom',
+}: SpeechBubbleProps) {
+  const positionClasses = {
+    'top-left': 'top-8 left-8',
+    'top-right': 'top-8 right-8',
+    'bottom-left': 'bottom-8 left-8',
+    'bottom-right': 'bottom-8 right-8',
+    center: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+  }
+  const tailStyles = {
+    left: {
+      left: '-20px',
+      top: '50%',
+      transform: 'translateY(-50%) rotate(-90deg)',
+    },
+    right: {
+      right: '-20px',
+      top: '50%',
+      transform: 'translateY(-50%) rotate(90deg)',
+    },
+    bottom: {
+      bottom: '-20px',
+      left: '30px',
+      transform: 'none',
+    },
+  }
+  return (
+    <motion.div
+      initial={{
+        scale: 0,
+        opacity: 0,
+      }}
+      animate={{
+        scale: 1,
+        opacity: 1,
+      }}
+      transition={{
+        delay,
+        type: 'spring',
+        stiffness: 200,
+        damping: 15,
+      }}
+      className={`absolute ${positionClasses[position]} z-20`}
+    >
+      <div className="relative bg-white border-4 border-black rounded-2xl px-6 py-4 shadow-lg max-w-xs">
+        <div className="comic-font text-lg leading-tight text-black">
+          {children}
+        </div>
+        {/* Speech bubble tail */}
+        <div
+          className="absolute w-0 h-0"
+          style={{
+            ...tailStyles[tailDirection],
+            borderLeft: '15px solid transparent',
+            borderRight: '15px solid transparent',
+            borderTop: '20px solid white',
+            filter: 'drop-shadow(2px 2px 0px black)',
+          }}
+        />
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/ThoughtBubble.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+interface ThoughtBubbleProps {
+  children: React.ReactNode
+  position?:
+    | 'top-left'
+    | 'top-right'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'center'
+  delay?: number
+}
+export function ThoughtBubble({
+  children,
+  position = 'top-right',
+  delay = 0,
+}: ThoughtBubbleProps) {
+  const positionClasses = {
+    'top-left': 'top-8 left-8',
+    'top-right': 'top-8 right-8',
+    'bottom-left': 'bottom-8 left-8',
+    'bottom-right': 'bottom-8 right-8',
+    center: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+  }
+  return (
+    <motion.div
+      initial={{
+        scale: 0,
+        opacity: 0,
+      }}
+      animate={{
+        scale: 1,
+        opacity: 1,
+      }}
+      transition={{
+        delay,
+        type: 'spring',
+        stiffness: 200,
+        damping: 15,
+      }}
+      className={`absolute ${positionClasses[position]} z-20`}
+    >
+      <div className="relative">
+        {/* Main thought bubble - cloud shape */}
+        <div
+          className="bg-white border-4 border-black px-6 py-4 shadow-lg max-w-xs"
+          style={{
+            borderRadius: '60% 40% 40% 60% / 60% 40% 60% 40%',
+          }}
+        >
+          <div className="comic-font text-lg leading-tight text-black italic">
+            {children}
+          </div>
+        </div>
+
+        {/* Small thought circles */}
+        <div className="absolute -bottom-8 left-6">
+          <div className="w-4 h-4 bg-white border-2 border-black rounded-full" />
+        </div>
+        <div className="absolute -bottom-12 left-3">
+          <div className="w-2.5 h-2.5 bg-white border-2 border-black rounded-full" />
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/SoundEffect.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+interface SoundEffectProps {
+  text: string
+  color?: 'red' | 'yellow' | 'blue' | 'orange' | 'purple'
+  position?:
+    | 'top-left'
+    | 'top-right'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'center'
+    | 'top-center'
+  delay?: number
+  size?: 'sm' | 'md' | 'lg' | 'xl'
+  rotation?: number
+}
+export function SoundEffect({
+  text,
+  color = 'yellow',
+  position = 'top-right',
+  delay = 0,
+  size = 'lg',
+  rotation = 0,
+}: SoundEffectProps) {
+  const colorClasses = {
+    red: 'text-red-600',
+    yellow: 'text-yellow-400',
+    blue: 'text-blue-600',
+    orange: 'text-orange-500',
+    purple: 'text-purple-600',
+  }
+  const sizeClasses = {
+    sm: 'text-3xl w-20 h-20',
+    md: 'text-4xl w-28 h-28',
+    lg: 'text-5xl w-36 h-36',
+    xl: 'text-7xl w-48 h-48',
+  }
+  const positionClasses = {
+    'top-left': 'top-4 left-4',
+    'top-right': 'top-4 right-4',
+    'top-center': 'top-4 left-1/2 -translate-x-1/2',
+    'bottom-left': 'bottom-4 left-4',
+    'bottom-right': 'bottom-4 right-4',
+    center: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
+  }
+  return (
+    <motion.div
+      initial={{
+        scale: 0,
+        rotate: rotation - 20,
+        opacity: 0,
+      }}
+      animate={{
+        scale: 1,
+        rotate: rotation,
+        opacity: 1,
+      }}
+      transition={{
+        delay,
+        type: 'spring',
+        stiffness: 300,
+        damping: 15,
+      }}
+      className={`absolute ${positionClasses[position]} z-30`}
+    >
+      <div
+        className={`starburst ${colorClasses[color]} ${sizeClasses[size]} flex items-center justify-center`}
+      >
+        <span className="font-['Bangers'] font-bold text-white drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)] relative z-10 text-stroke-black">
+          {text}
+        </span>
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/pages/Page01Splash.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { SoundEffect } from '../SoundEffect'
+interface Page01SplashProps {
+  girlfriendName?: string
+}
+export function Page01Splash({
+  girlfriendName = '[Her Name]',
+}: Page01SplashProps) {
+  return (
+    <div className="w-full h-screen bg-gradient-to-br from-yellow-300 via-red-400 to-blue-500 relative overflow-hidden flex items-center justify-center">
+      {/* Halftone overlay */}
+      <div className="absolute inset-0 halftone-pattern opacity-20" />
+
+      {/* Bat symbol silhouette */}
+      <motion.div
+        initial={{
+          scale: 0,
+          opacity: 0,
+        }}
+        animate={{
+          scale: 1,
+          opacity: 0.15,
+        }}
+        transition={{
+          duration: 1,
+          delay: 0.3,
+        }}
+        className="absolute inset-0 flex items-center justify-center"
+      >
+        <div className="text-[40rem] leading-none">🦇</div>
+      </motion.div>
+
+      {/* Sound effects */}
+      <SoundEffect
+        text="POW!"
+        color="yellow"
+        position="top-left"
+        delay={0.8}
+        size="md"
+        rotation={-15}
+      />
+      <SoundEffect
+        text="BAM!"
+        color="red"
+        position="top-right"
+        delay={1}
+        size="md"
+        rotation={15}
+      />
+      <SoundEffect
+        text="WHAM!"
+        color="blue"
+        position="bottom-left"
+        delay={1.2}
+        size="md"
+        rotation={-10}
+      />
+
+      {/* Main title */}
+      <div className="relative z-10 text-center px-8">
+        <motion.div
+          initial={{
+            y: -100,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            type: 'spring',
+            stiffness: 100,
+            damping: 15,
+            delay: 0.2,
+          }}
+        >
+          <div className="comic-border bg-yellow-400 px-8 py-4 mb-6 inline-block transform -rotate-2">
+            <h2 className="font-['Bangers'] text-3xl md:text-4xl text-black tracking-wider">
+              BATMAN PRESENTS
+            </h2>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{
+            scale: 0,
+          }}
+          animate={{
+            scale: 1,
+          }}
+          transition={{
+            type: 'spring',
+            stiffness: 150,
+            damping: 20,
+            delay: 0.5,
+          }}
+        >
+          <h1 className="font-['Bangers'] text-6xl md:text-8xl lg:text-9xl text-white text-stroke-black mb-4 leading-none">
+            THE BIRTHDAY
+          </h1>
+          <h1 className="font-['Bangers'] text-6xl md:text-8xl lg:text-9xl text-white text-stroke-black leading-none">
+            CAPER!
+          </h1>
+        </motion.div>
+
+        <motion.div
+          initial={{
+            y: 100,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            type: 'spring',
+            stiffness: 100,
+            damping: 15,
+            delay: 0.8,
+          }}
+          className="mt-8"
+        >
+          <div className="comic-border bg-white px-12 py-6 inline-block transform rotate-1">
+            <h2 className="font-['Bangers'] text-4xl md:text-5xl text-red-600 tracking-wide">
+              Starring: {girlfriendName}
+            </h2>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{
+            opacity: 0,
+          }}
+          animate={{
+            opacity: 1,
+          }}
+          transition={{
+            delay: 1.5,
+          }}
+          className="mt-12"
+        >
+          <p className="font-['Bangers'] text-2xl text-white text-stroke-black">
+            Click anywhere to begin the adventure!
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Comic book issue info */}
+      <motion.div
+        initial={{
+          opacity: 0,
+        }}
+        animate={{
+          opacity: 1,
+        }}
+        transition={{
+          delay: 1.8,
+        }}
+        className="absolute top-4 left-4 bg-black text-white px-4 py-2 border-4 border-white"
+      >
+        <p className="font-['Bangers'] text-sm">ISSUE #1</p>
+        <p className="font-['Bangers'] text-xs">{new Date().getFullYear()}</p>
+      </motion.div>
+    </div>
+  )
+}
+
+```
+```components/pages/Page02Origin.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { SpeechBubble } from '../SpeechBubble'
+import { SoundEffect } from '../SoundEffect'
+export function Page02Origin() {
+  return (
+    <div className="w-full h-screen bg-gradient-to-br from-purple-400 to-pink-300 relative overflow-hidden">
+      <div className="absolute inset-0 halftone-pattern opacity-10" />
+
+      {/* Title banner */}
+      <motion.div
+        initial={{
+          y: -100,
+        }}
+        animate={{
+          y: 0,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 100,
+        }}
+        className="absolute top-0 left-0 right-0 bg-black text-yellow-300 py-4 px-8 border-b-8 border-white z-20"
+      >
+        <h2 className="font-['Bangers'] text-3xl md:text-4xl text-center tracking-wider">
+          CHAPTER 1: THE ORIGIN STORY
+        </h2>
+      </motion.div>
+
+      {/* Main panel */}
+      <div className="h-full flex items-center justify-center p-8 pt-24">
+        <motion.div
+          initial={{
+            scale: 0.8,
+            opacity: 0,
+            rotate: -5,
+          }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+            rotate: 0,
+          }}
+          transition={{
+            delay: 0.3,
+            type: 'spring',
+          }}
+          className="comic-panel bg-gradient-to-br from-blue-100 to-purple-100 w-full max-w-4xl h-[70vh] relative"
+        >
+          {/* Scene illustration placeholder */}
+          <div className="absolute inset-8 border-4 border-dashed border-gray-400 flex items-center justify-center bg-white/50">
+            <div className="text-center">
+              <div className="text-8xl mb-4">👫</div>
+              <p className="font-['Bangers'] text-2xl text-gray-600">
+                [Illustration: The moment you first met]
+              </p>
+              <p className="font-['Permanent_Marker'] text-lg text-gray-500 mt-2">
+                Picture the scene: where you were, what you were doing
+              </p>
+            </div>
+          </div>
+
+          {/* Speech bubbles */}
+          <SpeechBubble position="top-left" delay={0.8}>
+            "Wow... who is that?"
+          </SpeechBubble>
+
+          <SpeechBubble position="top-right" delay={1.2} tailDirection="left">
+            "I can't believe how amazing she is!"
+          </SpeechBubble>
+
+          {/* Sound effect */}
+          <SoundEffect
+            text="KAPOW!"
+            color="red"
+            position="bottom-right"
+            delay={1.5}
+            size="md"
+            rotation={12}
+          />
+
+          {/* Caption box */}
+          <motion.div
+            initial={{
+              y: 50,
+              opacity: 0,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+            }}
+            transition={{
+              delay: 1.8,
+            }}
+            className="absolute bottom-4 left-4 right-4 bg-yellow-300 border-4 border-black p-4"
+          >
+            <p className="font-['Permanent_Marker'] text-lg text-black leading-tight">
+              <strong>NARRATOR:</strong> It was [DATE/TIME/PLACE]. Little did
+              our hero know, his life was about to change forever...
+            </p>
+          </motion.div>
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+
+```
+```components/pages/Page03Origin.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { ThoughtBubble } from '../ThoughtBubble'
+import { SpeechBubble } from '../SpeechBubble'
+import { SoundEffect } from '../SoundEffect'
+export function Page03Origin() {
+  return (
+    <div className="w-full h-screen bg-gradient-to-br from-pink-300 to-red-400 relative overflow-hidden">
+      <div className="absolute inset-0 halftone-red opacity-20" />
+
+      {/* Title banner */}
+      <motion.div
+        initial={{
+          y: -100,
+        }}
+        animate={{
+          y: 0,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 100,
+        }}
+        className="absolute top-0 left-0 right-0 bg-black text-yellow-300 py-4 px-8 border-b-8 border-white z-20"
+      >
+        <h2 className="font-['Bangers'] text-3xl md:text-4xl text-center tracking-wider">
+          THE FIRST WORDS...
+        </h2>
+      </motion.div>
+
+      {/* Main panel */}
+      <div className="h-full flex items-center justify-center p-8 pt-24">
+        <motion.div
+          initial={{
+            scale: 0.8,
+            opacity: 0,
+            rotate: 5,
+          }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+            rotate: 0,
+          }}
+          transition={{
+            delay: 0.3,
+            type: 'spring',
+          }}
+          className="comic-panel bg-gradient-to-br from-yellow-100 to-orange-100 w-full max-w-4xl h-[70vh] relative"
+        >
+          {/* Scene illustration */}
+          <div className="absolute inset-8 border-4 border-dashed border-gray-400 flex items-center justify-center bg-white/50">
+            <div className="text-center">
+              <div className="text-8xl mb-4">💬</div>
+              <p className="font-['Bangers'] text-2xl text-gray-600">
+                [Illustration: Your first conversation]
+              </p>
+              <p className="font-['Permanent_Marker'] text-lg text-gray-500 mt-2">
+                The moment you started talking...
+              </p>
+            </div>
+          </div>
+          {/* Thought bubble */}
+          <ThoughtBubble position="top-left" delay={0.8}>
+            She's incredible... I need to talk to her!
+          </ThoughtBubble>
+          {/* Speech bubbles */}
+          <SpeechBubble position="center" delay={1.2}>
+            "Hi! I'm [Your Name]..."
+          </SpeechBubble>
+          {/* Sound effects */}
+          <SoundEffect
+            text="ZING!"
+            color="purple"
+            position="top-right"
+            delay={1.5}
+            size="md"
+            rotation={-15}
+          />
+          <SoundEffect
+            text="SPARK!"
+            color="yellow"
+            position="bottom-left"
+            delay={1.7}
+            size="sm"
+            rotation={20}
+          />
+          {/* Caption box */}
+          <motion.div
+            initial={{
+              y: 50,
+              opacity: 0,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+            }}
+            transition={{
+              delay: 2,
+            }}
+            className="absolute bottom-4 left-4 right-4 bg-red-500 border-4 border-black p-4"
+          >
+            <p className="font-['Permanent_Marker'] text-lg text-white leading-tight">
+              <strong>NARRATOR:</strong> And just like that, the connection was
+              instant. Time seemed to stop. The world faded away. It was just
+              the two of them...
+            </p>
+          </motion.div>{' '}
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+
+```
+```components/pages/Page04FirstDate.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { SpeechBubble } from '../SpeechBubble'
+import { SoundEffect } from '../SoundEffect'
+export function Page04FirstDate() {
+  return (
+    <div className="w-full h-screen bg-gradient-to-br from-blue-400 to-cyan-300 relative overflow-hidden">
+      <div className="absolute inset-0 halftone-blue opacity-15" />
+
+      {/* Title banner */}
+      <motion.div
+        initial={{
+          y: -100,
+        }}
+        animate={{
+          y: 0,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 100,
+        }}
+        className="absolute top-0 left-0 right-0 bg-black text-yellow-300 py-4 px-8 border-b-8 border-white z-20"
+      >
+        <h2 className="font-['Bangers'] text-3xl md:text-4xl text-center tracking-wider">
+          CHAPTER 2: THE FIRST MISSION
+        </h2>
+      </motion.div>
+
+      {/* Main panel */}
+      <div className="h-full flex items-center justify-center p-8 pt-24">
+        <motion.div
+          initial={{
+            scale: 0.8,
+            opacity: 0,
+            x: -100,
+          }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+            x: 0,
+          }}
+          transition={{
+            delay: 0.3,
+            type: 'spring',
+          }}
+          className="comic-panel bg-gradient-to-br from-pink-100 to-yellow-100 w-full max-w-4xl h-[70vh] relative"
+        >
+          {/* Scene illustration */}
+          <div className="absolute inset-8 border-4 border-dashed border-gray-400 flex items-center justify-center bg-white/50">
+            <div className="text-center">
+              <div className="text-8xl mb-4">🌟</div>
+              <p className="font-['Bangers'] text-2xl text-gray-600">
+                [Illustration: Your first date]
+              </p>
+              <p className="font-['Permanent_Marker'] text-lg text-gray-500 mt-2">
+                Where did you go? What did you do?
+              </p>
+            </div>
+          </div>
+
+          {/* Speech bubbles */}
+          <SpeechBubble position="top-left" delay={0.8}>
+            "This is amazing! I'm having such a great time!"
+          </SpeechBubble>
+
+          <SpeechBubble
+            position="bottom-right"
+            delay={1.2}
+            tailDirection="right"
+          >
+            "Me too! I don't want this night to end..."
+          </SpeechBubble>
+
+          {/* Sound effects */}
+          <SoundEffect
+            text="BOOM!"
+            color="red"
+            position="top-right"
+            delay={1.5}
+            size="lg"
+            rotation={15}
+          />
+
+          {/* Caption box */}
+          <motion.div
+            initial={{
+              y: 50,
+              opacity: 0,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+            }}
+            transition={{
+              delay: 1.8,
+            }}
+            className="absolute bottom-4 left-4 right-4 bg-blue-500 border-4 border-black p-4"
+          >
+            <p className="font-['Permanent_Marker'] text-lg text-white leading-tight">
+              <strong>NARRATOR:</strong> The first date was a success! Our hero
+              knew he had found someone truly special. The adventure was just
+              beginning...
+            </p>
+          </motion.div>
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+
+```
+```components/pages/Page05FirstDate.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { ThoughtBubble } from '../ThoughtBubble'
+import { SoundEffect } from '../SoundEffect'
+export function Page05FirstDate() {
+  return (
+    <div className="w-full h-screen bg-gradient-to-br from-cyan-300 to-purple-400 relative overflow-hidden">
+      <div className="absolute inset-0 halftone-pattern opacity-15" />
+
+      {/* Title banner */}
+      <motion.div
+        initial={{
+          y: -100,
+        }}
+        animate={{
+          y: 0,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 100,
+        }}
+        className="absolute top-0 left-0 right-0 bg-black text-yellow-300 py-4 px-8 border-b-8 border-white z-20"
+      >
+        <h2 className="font-['Bangers'] text-3xl md:text-4xl text-center tracking-wider">
+          THE MOMENT OF TRUTH...
+        </h2>
+      </motion.div>
+
+      {/* Main panel */}
+      <div className="h-full flex items-center justify-center p-8 pt-24">
+        <motion.div
+          initial={{
+            scale: 0.8,
+            opacity: 0,
+            x: 100,
+          }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+            x: 0,
+          }}
+          transition={{
+            delay: 0.3,
+            type: 'spring',
+          }}
+          className="comic-panel bg-gradient-to-br from-purple-100 to-pink-100 w-full max-w-4xl h-[70vh] relative"
+        >
+          {/* Scene illustration */}
+          <div className="absolute inset-8 border-4 border-dashed border-gray-400 flex items-center justify-center bg-white/50">
+            <div className="text-center">
+              <div className="text-8xl mb-4">❤️</div>
+              <p className="font-['Bangers'] text-2xl text-gray-600">
+                [Illustration: The goodbye moment]
+              </p>
+              <p className="font-['Permanent_Marker'] text-lg text-gray-500 mt-2">
+                That moment when you didn't want to say goodbye...
+              </p>
+            </div>
+          </div>
+
+          {/* Thought bubbles */}
+          <ThoughtBubble position="top-left" delay={0.8}>
+            I really like her... this feels different...
+          </ThoughtBubble>
+
+          <ThoughtBubble position="top-right" delay={1.2}>
+            I hope we do this again soon!
+          </ThoughtBubble>
+
+          {/* Sound effects */}
+          <SoundEffect
+            text="THUMP!"
+            color="red"
+            position="center"
+            delay={1.5}
+            size="xl"
+            rotation={-10}
+          />
+          <motion.div
+            initial={{
+              scale: 0,
+            }}
+            animate={{
+              scale: 1,
+            }}
+            transition={{
+              delay: 1.7,
+              repeat: Infinity,
+              duration: 1,
+            }}
+            className="absolute bottom-20 right-20 text-6xl"
+          >
+            💕
+          </motion.div>
+
+          {/* Caption box */}
+          <motion.div
+            initial={{
+              y: 50,
+              opacity: 0,
+            }}
+            animate={{
+              y: 0,
+              opacity: 1,
+            }}
+            transition={{
+              delay: 2,
+            }}
+            className="absolute bottom-4 left-4 right-4 bg-pink-500 border-4 border-black p-4"
+          >
+            <p className="font-['Permanent_Marker'] text-lg text-white leading-tight">
+              <strong>NARRATOR:</strong> As they said goodbye, our hero's heart
+              was racing. He knew this was the beginning of something
+              extraordinary...
+            </p>
+          </motion.div>
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+
+```
+```components/pages/Page06Villain.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { SpeechBubble } from '../SpeechBubble'
+import { SoundEffect } from '../SoundEffect'
+export function Page06Villain() {
+  return (
+    <div className="w-full h-screen bg-gradient-to-br from-green-400 to-lime-300 relative overflow-hidden">
+      <div className="absolute inset-0 halftone-pattern opacity-15" />
+
+      {/* Title banner */}
+      <motion.div
+        initial={{
+          y: -100,
+        }}
+        animate={{
+          y: 0,
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 100,
+        }}
+        className="absolute top-0 left-0 right-0 bg-black text-yellow-300 py-4 px-8 border-b-8 border-white z-20"
+      >
+        <h2 className="font-['Bangers'] text-3xl md:text-4xl text-center tracking-wider">
+          CHAPTER 3: DEFEATING THE VILLAINS!
+        </h2>
+      </motion.div>
+
+      {/* Main panel */}
+      <div className="h-full flex items-center justify-center p-8 pt-24">
+        <motion.div
+          initial={{
+            scale: 0.8,
+            opacity: 0,
+            rotate: -3,
+          }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+            rotate: 0,
+          }}
+          transition={{
+            delay: 0.3,
+            type: 'spring',
+          }}
+          className="comic-panel bg-gradient-to-br from-orange-100 to-red-100 w-full max-w-4xl h-[70vh] relative"
+        >
+          {/* Scene illustration */}
+          <div className="absolute inset-8 border-4 border-dashed border-gray-400 flex items-center justify-center bg-white/50">
+            <div className="text-center">
+              <div className="text-8xl mb-4">🦹‍♂️💪</div>
+              <p className="font-['Bangers'] text-2xl text-gray-600">
+                [Illustration: You two as a team]
+              </p>
+              <p className="font-['Permanent_Marker'] text-lg text-gray-500 mt-2">
+                Facing challenges together...
+              </p>
+            </div>
+          </div>
+
+          {/* Speech bubbles */}
+          <SpeechBubble position="top-left" delay={0.8}>
+            "Together, we can handle anything!"
+          </SpeechBubble>
+
+          <SpeechBubble
+            position="bottom-right"
+            delay={1.2}
+            tailDirection="right"
+          >
+            "You're my hero! Let's do this!"
+          </SpeechBubble>
+
+          {/* Sound effects */}
+          <SoundEffect
+            text="POW!"
+            color="yellow"
+            position="top-right"
+            delay={1.5}
+            size="lg"
+            rotation={-20}
+          />
+          <SoundEffect
+            text="SMASH!"
+            color="orange"
+            position="bottom-left"
+            delay={1.7}
+            size="md"
+            rotation={15}
+          />
+
+          {/* Caption box */}
+          <motion.div
+            initial={{
+              y: 50,
+              opacity: 0,
+            }}
+            animate={{

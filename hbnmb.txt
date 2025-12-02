@@ -1,0 +1,1000 @@
+  opacity: 0,
+        x: -100,
+      }}
+      className="min-h-screen w-full p-8 paper-texture"
+    >
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="mb-8 relative">
+          <div className="absolute top-0 right-0">
+            <Stamp text="EVIDENCE #002" rotation={-7} color="red" />
+          </div>
+          <h1 className="typewriter-text text-4xl font-bold mb-2">
+            FAVORITE MOMENT
+          </h1>
+          <div className="h-1 w-32 bg-black mb-4" />
+          <p className="typewriter-text text-sm text-gray-700">
+            Incident Report: [Specific Date/Time]
+            <br />
+            Classification: CORE MEMORY
+            <br />
+            Emotional Impact: MAXIMUM
+          </p>
+        </div>
+
+        {/* Main evidence photo */}
+        <div className="bg-gray-800 p-12 mb-8 flex justify-center relative">
+          <div className="absolute top-6 left-6">
+            <Stamp text="PRIMARY EVIDENCE" rotation={8} color="red" />
+          </div>
+          <motion.div
+            initial={{
+              scale: 0.8,
+              opacity: 0,
+            }}
+            animate={{
+              scale: 1,
+              opacity: 1,
+            }}
+            transition={{
+              delay: 0.3,
+            }}
+          >
+            <EvidencePhoto
+              label="The moment that changed everything"
+              note="This is when I knew... you're the one ❤️"
+              rotation={0}
+            />
+          </motion.div>
+        </div>
+
+        {/* Witness statement */}
+        <div className="bg-white border-4 border-black p-8 mb-8 relative coffee-stain">
+          <div className="absolute -top-3 -right-3">
+            <Stamp
+              text="WITNESS STATEMENT"
+              rotation={12}
+              color="blue"
+              size="sm"
+            />
+          </div>
+          <h3 className="typewriter-text font-bold text-xl mb-4">
+            DETECTIVE'S TESTIMONY
+          </h3>
+          <div className="handwritten-text text-lg leading-relaxed text-gray-800">
+            <p className="mb-4">
+              [Describe your favorite moment together - maybe it was a quiet
+              moment, an adventure, something funny, or something sweet. Make it
+              personal and specific.]
+            </p>
+            <p className="mb-4">
+              I remember every detail: [specific sensory details - what you saw,
+              heard, felt].
+            </p>
+            <p>
+              That's when I realized: [what you realized about her or your
+              relationship].
+            </p>
+          </div>
+          <div className="mt-6 border-t-2 border-gray-300 pt-4">
+            <p className="typewriter-text text-sm">Signed: Your Dark Knight</p>
+            <p className="typewriter-text text-xs text-gray-600">
+              Date: [Today's Date]
+            </p>
+          </div>
+        </div>
+
+        {/* Supporting evidence */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>EVIDENCE TAG A:</strong>
+            </p>
+            <p>
+              The way you [specific thing she did]. Filed under: "Reasons I'm
+              Lucky"
+            </p>
+          </DetectiveNote>
+
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>EVIDENCE TAG B:</strong>
+            </p>
+            <p>
+              Your [specific quality]. Cross-referenced with: "Perfect Human
+              Being Database"
+            </p>
+          </DetectiveNote>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex justify-between">
+          <motion.button
+            onClick={onPrev}
+            className="bg-gray-700 text-white px-6 py-3 typewriter-text hover:bg-gray-600 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            ← BACK
+          </motion.button>
+          <motion.button
+            onClick={onNext}
+            className="bg-black text-white px-6 py-3 typewriter-text hover:bg-gray-800 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            NEXT EVIDENCE →
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/FunniestMemoryCase.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { EvidencePhoto } from './EvidencePhoto'
+import { DetectiveNote } from './DetectiveNote'
+import { Stamp } from './Stamp'
+import { Smile } from 'lucide-react'
+interface FunniestMemoryCaseProps {
+  onNext: () => void
+  onPrev: () => void
+}
+export function FunniestMemoryCase({
+  onNext,
+  onPrev,
+}: FunniestMemoryCaseProps) {
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        x: 100,
+      }}
+      animate={{
+        opacity: 1,
+        x: 0,
+      }}
+      exit={{
+        opacity: 0,
+        x: -100,
+      }}
+      className="min-h-screen w-full p-8 paper-texture"
+    >
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="mb-8 relative">
+          <div className="absolute top-0 right-0">
+            <Stamp text="EVIDENCE #003" rotation={-5} color="red" />
+          </div>
+          <div className="flex items-center gap-4 mb-2">
+            <h1 className="typewriter-text text-4xl font-bold">
+              FUNNIEST MEMORY
+            </h1>
+            <Smile className="w-8 h-8 text-yellow-500" />
+          </div>
+          <div className="h-1 w-32 bg-black mb-4" />
+          <p className="typewriter-text text-sm text-gray-700">
+            Incident Type: COMEDY GOLD
+            <br />
+            Laughter Level: UNCONTROLLABLE
+            <br />
+            Replay Value: INFINITE
+          </p>
+        </div>
+
+        {/* Comic relief stamp */}
+        <div className="flex justify-center mb-8">
+          <motion.div
+            animate={{
+              rotate: [0, -5, 5, -5, 0],
+            }}
+            transition={{
+              duration: 0.5,
+              repeat: Infinity,
+              repeatDelay: 3,
+            }}
+          >
+            <Stamp
+              text="😂 COMIC RELIEF 😂"
+              rotation={0}
+              color="black"
+              size="lg"
+            />
+          </motion.div>
+        </div>
+
+        {/* Evidence photos */}
+        <div className="bg-gray-800 p-8 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <EvidencePhoto
+              label="Before the incident"
+              note="Everything was normal..."
+              rotation={-4}
+            />
+            <EvidencePhoto
+              label="The moment it happened"
+              note="And then... 😂"
+              rotation={2}
+            />
+            <EvidencePhoto
+              label="The aftermath"
+              note="We couldn't stop laughing!"
+              rotation={-3}
+            />
+          </div>
+        </div>
+
+        {/* The story */}
+        <div className="bg-yellow-50 border-4 border-yellow-400 p-8 mb-8 relative">
+          <div className="absolute -top-3 -left-3">
+            <Stamp text="HILARIOUS" rotation={-15} color="black" />
+          </div>
+          <h3 className="typewriter-text font-bold text-2xl mb-6 text-center">
+            THE INCIDENT REPORT
+          </h3>
+          <div className="handwritten-text text-lg leading-relaxed text-gray-800 space-y-4">
+            <p>
+              <strong>What Happened:</strong> [Describe the funny moment - be
+              specific and vivid. What did she do or say? What was the context?]
+            </p>
+            <p>
+              <strong>Why It Was Hilarious:</strong> [What made it so funny? The
+              timing? Her reaction? The unexpectedness?]
+            </p>
+            <p>
+              <strong>The Aftermath:</strong> [How did you both react? Did you
+              laugh until you cried? Do you still joke about it?]
+            </p>
+          </div>
+        </div>
+
+        {/* Detective annotations */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>DETECTIVE'S NOTE:</strong>
+            </p>
+            <p>
+              Your laugh is my favorite sound in the world. This moment proved
+              it. 😊
+            </p>
+          </DetectiveNote>
+
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>EVIDENCE ANALYSIS:</strong>
+            </p>
+            <p>
+              Subject displays exceptional humor and ability to make detective
+              smile uncontrollably.
+            </p>
+          </DetectiveNote>
+        </div>
+
+        {/* Quote box */}
+        <div className="bg-white border-l-8 border-yellow-500 p-6 mb-8">
+          <p className="handwritten-text text-2xl text-gray-800 italic text-center">
+            "[A funny quote from that moment or something she said]"
+          </p>
+          <p className="typewriter-text text-sm text-gray-600 text-center mt-4">
+            - Words that will live in infamy
+          </p>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex justify-between">
+          <motion.button
+            onClick={onPrev}
+            className="bg-gray-700 text-white px-6 py-3 typewriter-text hover:bg-gray-600 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            ← BACK
+          </motion.button>
+          <motion.button
+            onClick={onNext}
+            className="bg-black text-white px-6 py-3 typewriter-text hover:bg-gray-800 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            NEXT EVIDENCE →
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/SweetestGestureCase.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { EvidencePhoto } from './EvidencePhoto'
+import { DetectiveNote } from './DetectiveNote'
+import { Stamp } from './Stamp'
+import { Heart } from 'lucide-react'
+interface SweetestGestureCaseProps {
+  onNext: () => void
+  onPrev: () => void
+}
+export function SweetestGestureCase({
+  onNext,
+  onPrev,
+}: SweetestGestureCaseProps) {
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        x: 100,
+      }}
+      animate={{
+        opacity: 1,
+        x: 0,
+      }}
+      exit={{
+        opacity: 0,
+        x: -100,
+      }}
+      className="min-h-screen w-full p-8 paper-texture"
+    >
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="mb-8 relative">
+          <div className="absolute top-0 right-0">
+            <Stamp text="EVIDENCE #004" rotation={8} color="red" />
+          </div>
+          <div className="flex items-center gap-4 mb-2">
+            <h1 className="typewriter-text text-4xl font-bold">
+              SWEETEST GESTURE
+            </h1>
+            <Heart className="w-8 h-8 text-red-500 fill-red-500" />
+          </div>
+          <div className="h-1 w-32 bg-black mb-4" />
+          <p className="typewriter-text text-sm text-gray-700">
+            Classification: HEARTWARMING
+            <br />
+            Emotional Impact: OVERWHELMING
+            <br />
+            Status: NEVER FORGOTTEN
+          </p>
+        </div>
+
+        {/* Heart stamps decoration */}
+        <div className="flex justify-center gap-8 mb-8">
+          <Stamp text="♥" rotation={-15} color="red" size="lg" />
+          <Stamp text="♥" rotation={0} color="red" size="lg" />
+          <Stamp text="♥" rotation={15} color="red" size="lg" />
+        </div>
+
+        {/* Main evidence */}
+        <div className="bg-gradient-to-br from-pink-50 to-red-50 border-4 border-red-300 p-8 mb-8 relative">
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+            <Stamp text="PRECIOUS MEMORY" rotation={0} color="red" />
+          </div>
+
+          <div className="mt-4">
+            <h3 className="typewriter-text font-bold text-2xl mb-6 text-center text-red-800">
+              THE GESTURE THAT MELTED MY HEART
+            </h3>
+
+            <div className="handwritten-text text-lg leading-relaxed text-gray-800 space-y-4 mb-8">
+              <p>
+                <strong>What You Did:</strong> [Describe the sweet gesture she
+                made - maybe she surprised you, took care of you when you were
+                sick, remembered something important, or did something
+                thoughtful]
+              </p>
+              <p>
+                <strong>Why It Meant Everything:</strong> [Explain why this
+                gesture was so special. What did it show about her? How did it
+                make you feel?]
+              </p>
+              <p>
+                <strong>The Impact:</strong> [How did this moment change things?
+                What did you realize about her or your relationship?]
+              </p>
+            </div>
+
+            {/* Evidence photos */}
+            <div className="bg-white p-6 flex justify-center gap-8">
+              <EvidencePhoto
+                label="Evidence of kindness"
+                note="You always know exactly what I need ❤️"
+                rotation={-5}
+              />
+              <EvidencePhoto
+                label="Proof of thoughtfulness"
+                note="The little things mean everything"
+                rotation={5}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Analysis notes */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>BEHAVIORAL ANALYSIS:</strong>
+            </p>
+            <p>
+              Subject consistently demonstrates extraordinary kindness, empathy,
+              and thoughtfulness. Detective's heart status: completely stolen.
+            </p>
+          </DetectiveNote>
+
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>CONCLUSION:</strong>
+            </p>
+            <p>
+              This gesture is proof that I'm the luckiest person in Gotham. Case
+              evidence: overwhelming.
+            </p>
+          </DetectiveNote>
+        </div>
+
+        {/* Love letter section */}
+        <div className="bg-white p-8 border-2 border-gray-300 shadow-lg mb-8 relative coffee-stain">
+          <div className="absolute top-4 right-4">
+            <Stamp
+              text="SEALED WITH LOVE"
+              rotation={12}
+              color="red"
+              size="sm"
+            />
+          </div>
+          <p className="handwritten-text text-xl leading-relaxed text-gray-800 text-center">
+            "You have this incredible ability to make me feel loved in the
+            simplest ways. This moment reminded me that I found someone truly
+            special. Thank you for being you."
+          </p>
+          <p className="typewriter-text text-sm text-right mt-6 text-gray-600">
+            - Your Dark Knight
+          </p>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex justify-between">
+          <motion.button
+            onClick={onPrev}
+            className="bg-gray-700 text-white px-6 py-3 typewriter-text hover:bg-gray-600 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            ← BACK
+          </motion.button>
+          <motion.button
+            onClick={onNext}
+            className="bg-black text-white px-6 py-3 typewriter-text hover:bg-gray-800 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            NEXT EVIDENCE →
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/WhyILoveYouCase.tsx
+import React from 'react'
+import { motion } from 'framer-motion'
+import { DetectiveNote } from './DetectiveNote'
+import { Stamp } from './Stamp'
+interface WhyILoveYouCaseProps {
+  onNext: () => void
+  onPrev: () => void
+}
+export function WhyILoveYouCase({ onNext, onPrev }: WhyILoveYouCaseProps) {
+  const reasons = [
+    {
+      id: 1,
+      text: 'Your smile lights up every room',
+      x: 20,
+      y: 15,
+    },
+    {
+      id: 2,
+      text: 'The way you laugh at my jokes',
+      x: 60,
+      y: 25,
+    },
+    {
+      id: 3,
+      text: 'Your kindness to everyone',
+      x: 15,
+      y: 45,
+    },
+    {
+      id: 4,
+      text: 'How you make me feel safe',
+      x: 70,
+      y: 50,
+    },
+    {
+      id: 5,
+      text: 'Your incredible strength',
+      x: 35,
+      y: 70,
+    },
+    {
+      id: 6,
+      text: 'The way you understand me',
+      x: 65,
+      y: 75,
+    },
+  ]
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        x: 100,
+      }}
+      animate={{
+        opacity: 1,
+        x: 0,
+      }}
+      exit={{
+        opacity: 0,
+        x: -100,
+      }}
+      className="min-h-screen w-full p-8 paper-texture"
+    >
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="mb-8 relative">
+          <div className="absolute top-0 right-0">
+            <Stamp text="EVIDENCE #005" rotation={-6} color="red" />
+          </div>
+          <h1 className="typewriter-text text-4xl font-bold mb-2">
+            WHY I LOVE YOU
+          </h1>
+          <div className="h-1 w-32 bg-black mb-4" />
+          <p className="typewriter-text text-sm text-gray-700">
+            Investigation Type: COMPREHENSIVE ANALYSIS
+            <br />
+            Evidence Count: INFINITE
+            <br />
+            Conclusion: UNDENIABLE
+          </p>
+        </div>
+
+        {/* Evidence board with red strings */}
+        <div className="bg-gray-900 p-12 mb-8 relative min-h-[600px]">
+          <div className="absolute top-6 left-6">
+            <Stamp text="EVIDENCE BOARD" rotation={-8} color="red" />
+          </div>
+
+          <div className="absolute top-6 right-6">
+            <Stamp text="CONFIDENTIAL" rotation={8} color="red" />
+          </div>
+
+          {/* Center conclusion */}
+          <motion.div
+            initial={{
+              scale: 0,
+            }}
+            animate={{
+              scale: 1,
+            }}
+            transition={{
+              delay: 0.5,
+              type: 'spring',
+            }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
+          >
+            <div className="bg-red-600 text-white p-8 shadow-2xl border-4 border-white transform rotate-2">
+              <p className="typewriter-text text-3xl font-bold text-center">
+                YOU
+              </p>
+              <p className="typewriter-text text-xl text-center mt-2">
+                The Answer to Everything
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Red strings connecting to center */}
+          {reasons.map((reason, index) => (
+            <motion.div
+              key={reason.id}
+              initial={{
+                opacity: 0,
+              }}
+              animate={{
+                opacity: 1,
+              }}
+              transition={{
+                delay: 0.8 + index * 0.2,
+              }}
+            >
+              {/* Evidence card */}
+              <div
+                className="absolute bg-yellow-100 p-4 shadow-lg border-2 border-yellow-600 w-48"
+                style={{
+                  left: `${reason.x}%`,
+                  top: `${reason.y}%`,
+                  transform: `rotate(${Math.random() * 10 - 5}deg)`,
+                }}
+              >
+                <p className="handwritten-text text-sm text-gray-800">
+                  {reason.text}
+                </p>
+                <div className="w-3 h-3 bg-red-600 rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+              </div>
+
+              {/* Red string to center */}
+              <svg
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                }}
+              >
+                <line
+                  x1={`${reason.x + 10}%`}
+                  y1={`${reason.y + 5}%`}
+                  x2="50%"
+                  y2="50%"
+                  stroke="#DC2626"
+                  strokeWidth="2"
+                  strokeDasharray="5,5"
+                />
+              </svg>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Detailed reasons */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>REASON #1: YOUR PERSONALITY</strong>
+            </p>
+            <p>
+              [Describe what you love about her personality - her humor,
+              intelligence, kindness, etc.]
+            </p>
+          </DetectiveNote>
+
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>REASON #2: HOW YOU MAKE ME FEEL</strong>
+            </p>
+            <p>
+              [Describe how she makes you feel - safe, happy, understood, loved,
+              etc.]
+            </p>
+          </DetectiveNote>
+
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>REASON #3: YOUR STRENGTH</strong>
+            </p>
+            <p>
+              [Describe what you admire about her strength, resilience, or
+              courage]
+            </p>
+          </DetectiveNote>
+
+          <DetectiveNote pinned>
+            <p className="mb-2">
+              <strong>REASON #4: THE LITTLE THINGS</strong>
+            </p>
+            <p>
+              [Describe the small things she does that mean everything to you]
+            </p>
+          </DetectiveNote>
+        </div>
+
+        {/* Final analysis */}
+        <div className="bg-white border-4 border-black p-8 mb-8 relative">
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+            <Stamp text="FINAL ANALYSIS" rotation={0} color="black" size="lg" />
+          </div>
+          <div className="mt-4">
+            <h3 className="typewriter-text font-bold text-2xl mb-6 text-center">
+              DETECTIVE'S CONCLUSION
+            </h3>
+            <div className="handwritten-text text-lg leading-relaxed text-gray-800 space-y-4">
+              <p>
+                After extensive investigation and careful analysis of all
+                available evidence, this detective has reached an irrefutable
+                conclusion:
+              </p>
+              <p className="text-xl font-bold text-center my-6 text-red-600">
+                You are absolutely, undeniably, completely perfect for me.
+              </p>
+              <p>
+                Every piece of evidence points to the same truth: I love you
+                more than words can express. You make every day brighter, every
+                challenge easier, and every moment better.
+              </p>
+              <p>
+                This case will remain permanently open, as I plan to spend the
+                rest of my life collecting more evidence of how amazing you are.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex justify-between">
+          <motion.button
+            onClick={onPrev}
+            className="bg-gray-700 text-white px-6 py-3 typewriter-text hover:bg-gray-600 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            ← BACK
+          </motion.button>
+          <motion.button
+            onClick={onNext}
+            className="bg-black text-white px-6 py-3 typewriter-text hover:bg-gray-800 transition-colors"
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
+          >
+            FINAL EVIDENCE →
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+```
+```components/CaseSolvedPage.tsx
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Stamp } from './Stamp'
+import { Cake, PartyPopper, Heart, Sparkles } from 'lucide-react'
+interface CaseSolvedPageProps {
+  onRestart: () => void
+}
+export function CaseSolvedPage({ onRestart }: CaseSolvedPageProps) {
+  const [showBirthdayMessage, setShowBirthdayMessage] = useState(false)
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+      }}
+      animate={{
+        opacity: 1,
+      }}
+      className="min-h-screen w-full flex items-center justify-center p-8 noir-vignette relative overflow-hidden"
+      style={{
+        background: 'linear-gradient(to bottom, #1a1a1a 0%, #2d2d2d 100%)',
+      }}
+    >
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute"
+            initial={{
+              x: Math.random() * window.innerWidth,
+              y: -20,
+              opacity: 0,
+            }}
+            animate={{
+              y: window.innerHeight + 20,
+              opacity: [0, 1, 0],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 5,
+            }}
+          >
+            <Sparkles
+              className="text-yellow-400"
+              size={16 + Math.random() * 16}
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="max-w-4xl w-full relative z-10">
+        {/* Case Solved Stamp */}
+        <motion.div
+          initial={{
+            scale: 0,
+            rotate: -180,
+          }}
+          animate={{
+            scale: 1,
+            rotate: 0,
+          }}
+          transition={{
+            type: 'spring',
+            duration: 1,
+          }}
+          className="flex justify-center mb-12"
+        >
+          <div className="relative">
+            <Stamp text="CASE SOLVED" rotation={-5} color="red" size="lg" />
+            <motion.div
+              animate={{
+                scale: [1, 1.1, 1],
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+              }}
+              className="absolute -inset-4 border-4 border-red-600 rounded-full opacity-50"
+            />
+          </div>
+        </motion.div>
+
+        {/* Main case file */}
+        <motion.div
+          initial={{
+            y: 50,
+            opacity: 0,
+          }}
+          animate={{
+            y: 0,
+            opacity: 1,
+          }}
+          transition={{
+            delay: 0.5,
+          }}
+          className="manila-folder p-12 shadow-2xl relative"
+        >
+          <div className="absolute top-8 right-8">
+            <Stamp text="CONFIDENTIAL" rotation={15} color="black" />
+          </div>
+
+          <div className="bg-white border-4 border-black p-8 mb-8">
+            <h1 className="typewriter-text text-5xl font-bold text-center mb-6">
+              FINAL VERDICT
+            </h1>
+
+            <div className="border-t-2 border-b-2 border-black py-6 my-6">
+              <p className="typewriter-text text-xl text-center leading-relaxed">
+                After thorough investigation of all evidence,
+                <br />
+                analyzing countless moments,
+                <br />
+                and reviewing extensive documentation,
+                <br />
+                this detective has reached a conclusion:
+              </p>
+            </div>
+
+            <motion.div
+              initial={{
+                scale: 0.8,
+              }}
+              animate={{
+                scale: 1,
+              }}
+              transition={{
+                delay: 1,
+                type: 'spring',
+              }}
+              className="bg-red-600 text-white p-8 text-center my-8"
+            >
+              <p className="typewriter-text text-3xl font-bold mb-4">
+                YOU ARE AMAZING
+              </p>
+              <p className="typewriter-text text-xl">
+                And today, we celebrate YOU!
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Birthday reveal button */}
+          {!showBirthdayMessage ? (
+            <motion.button
+              onClick={() => setShowBirthdayMessage(true)}
+              className="w-full bg-black text-white py-6 typewriter-text font-bold text-2xl hover:bg-gray-800 transition-colors flex items-center justify-center gap-4"
+              whileHover={{
+                scale: 1.02,
+              }}
+              whileTap={{
+                scale: 0.98,
+              }}
+              initial={{
+                opacity: 0,
+              }}
+              animate={{
+                opacity: 1,
+              }}
+              transition={{
+                delay: 1.5,
+              }}
+            >
+              <Cake className="w-8 h-8" />
+              REVEAL BIRTHDAY MESSAGE
+              <PartyPopper className="w-8 h-8" />
+            </motion.button>
+          ) : (
+            <AnimatePresence>
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  y: 20,
+                }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                className="space-y-6"
+              >
+                {/* Birthday message */}
+                <div className="bg-gradient-to-br from-pink-100 to-purple-100 border-4 border-purple-400 p-8 relative overflow-hidden">
+                  <motion.div
+                    animate={{
+                      rotate: 360,
+                    }}
+                    transition={{
+                      duration: 20,
+                      repeat: Infinity,
+                      ease: 'linear',
+                    }}
+                    className="absolute top-4 right-4"
+                  >
+                    <Heart className="w-12 h-12 text-red-500 fill-red-500" />
+                  </motion.div>
+
+                  <h2 className="handwritten-text text-4xl text-center mb-6 text-purple-800">
+                    Happy Birthday, My Love! 🎂
+                  </h2>
+
+                  <div className="handwritten-text text-xl leading-relaxed text-gray-800 space-y-4">
+                    <p>
+                      Today is your special day, and I wanted to remind you of
+                      all the reasons why you're so incredibly special to me.
+                    </p>
+                    <p>
+                      Every moment with you is a gift. Every laugh, every
+                      adventure, every quiet moment together - they all add up
+                      to the most amazing story.
+                    </p>
+                    <p>
+                      You make me want to be better. You make me laugh harder.
+                      You make every day brighter just by being you.
+                    </p>
+                    <p className="text-2xl font-bold text-center text-red-600 my-6">
+                      I love you more than words can say.
+                    </p>
+                    <p>
